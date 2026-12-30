@@ -7,10 +7,9 @@ export const metadata: Metadata = {
   viewport: "width=device-width, initial-scale=1, maximum-scale=1",
   icons: {
     icon: [
-      { url: "/ori-touch-icon.svg", sizes: "512x512", type: "image/png" },
-      { url: "/ori-touch-icon.svg", type: "image/svg+xml" },
+      { url: "https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=512&h=512&q=90", sizes: "512x512", type: "image/jpeg" },
     ],
-    apple: [{ url: "/ori-touch-icon.svg", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: "https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=512&h=512&q=90", sizes: "180x180", type: "image/jpeg" }],
   },
   appleWebApp: {
     capable: true,
