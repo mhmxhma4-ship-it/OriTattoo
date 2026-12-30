@@ -344,3 +344,33 @@ body{
   .hero-image{opacity:.58}
   .hero-shade{background:linear-gradient(90deg,rgba(12,11,9,.92),rgba(12,11,9,.58)),linear-gradient(0deg,#171613,transparent 45%)}
 }
+
+
+/* Minimal Instagram link in the studio footer */
+.footer-instagram{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin:4px 0 24px;
+  padding:10px 0;
+  color:#c7a46d;
+  text-decoration:none;
+  border-top:1px solid rgba(199,164,109,.28);
+  border-bottom:1px solid rgba(199,164,109,.28);
+  transition:color .25s ease,border-color .25s ease;
+}
+.footer-instagram svg{width:19px;height:19px;flex:none}
+.footer-instagram span{
+  font-size:9px;
+  letter-spacing:2px;
+  font-weight:600;
+}
+.footer-instagram small{
+  color:#a49a88;
+  font-size:8px;
+  letter-spacing:1.4px;
+}
+.footer-instagram:hover{color:#f0dfbd;border-color:rgba(199,164,109,.65)}
+@media(max-width:600px){
+  .footer-instagram{margin:2px 0 22px;gap:8px}
+}
