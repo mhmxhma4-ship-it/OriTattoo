@@ -12,7 +12,7 @@ const fallbackWorks = [
 const services = ["Custom tattoo", "Black & grey realism", "Fine line", "Cover-up consultation", "Touch-up"];
 
 function cleanPortfolioText(value: string) {
-  return value.replace(/[\\p{Extended_Pictographic}\\uFE0F\\u200D]/gu, "").replace(/^[\\s?]+|[\\s?]+$/g, "").trim();
+  return value.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, "").replace(/^[\s?]+|[\s?]+$/g, "").trim();
 }
 
 function localDate() {
@@ -162,7 +162,7 @@ export default function Home() {
 
       <section className="work-section" id="work">
         <div className="section-heading"><div><div className="section-kicker">{tr("02 / ΕΠΙΛΕΓΜΕΝΑ ΕΡΓΑ","02 / SELECTED WORK")}</div><h2>{tr("ΤΟ ","THE ")}<em>PORTFOLIO</em></h2></div><p>{tr("Μια συλλογή έργων, το καθένα με τη δική του ιστορία.","A selection of pieces, each with its own story.")}<br/>{tr("Η δική σας ιδέα μπορεί να είναι η επόμενη.","Your idea could be the next one.")}</p></div>
-        <div className="work-grid">{works.map((work, i) => <article className="work-card" key={work.title}><div className="work-image"><img src={work.image_url} alt={cleanPortfolioText(work.title)} onError={(e) => { const img = e.currentTarget; img.onerror = null; img.src = fallbackWorks[i % fallbackWorks.length].image_url; }}/><span className="work-number">0{i + 1}</span></div><div className="work-meta"><div><h3>{cleanPortfolioText(work.title)}</h3><span>{cleanPortfolioText(work.style)}</span></div><span className="work-arrow"></span></div></article>)}</div>
+        <div className="work-grid">{works.map((work, i) => <article className="work-card" key={work.title}><div className="work-image"><img src={work.image_url} alt={cleanPortfolioText(work.title)} onError={(e) => { const img = e.currentTarget; img.onerror = null; img.src = fallbackWorks[0].image_url; }}/><span className="work-number">0{i + 1}</span></div><div className="work-meta"><div><h3>{cleanPortfolioText(work.title)}</h3><span>{cleanPortfolioText(work.style)}</span></div><span className="work-arrow"></span></div></article>)}</div>
 </section>
 
       <section className="booking-section" id="booking">
