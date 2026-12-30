@@ -170,3 +170,32 @@ body{background:#080807;color:var(--white)}
 .brand-emblem:after{right:-1px;transform:scaleX(-1)}
 .footer .brand-emblem{transform:scale(.94);transform-origin:left center}
 @media(max-width:600px){.brand{gap:10px}.brand-emblem{width:54px;height:52px}.brand-ori{font-size:25px}.brand-tattoo{font-size:6px;letter-spacing:3.6px}}
+
+
+/* Compact native date control — especially on iPhone */
+.booking-form input#date{
+  display:block;
+  width:100%;
+  height:42px;
+  min-height:42px;
+  padding:0 12px;
+  box-sizing:border-box;
+  font-size:11px;
+  line-height:42px;
+  appearance:none;
+  -webkit-appearance:none;
+  border-radius:0;
+}
+.booking-form input#date::-webkit-date-and-time-value{
+  text-align:left;
+  min-height:0;
+}
+.booking-form input#date::-webkit-calendar-picker-indicator{
+  display:block;
+  width:14px;
+  height:14px;
+  min-width:14px;
+  margin:0 0 0 8px;
+  padding:0;
+  opacity:.75;
+}
