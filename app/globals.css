@@ -95,7 +95,7 @@ body{background:#080807;color:var(--white)}
 .work-image img{filter:grayscale(1) contrast(1.06);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .8s}.work-card:hover .work-image img{transform:scale(1.055);filter:grayscale(.25) contrast(1.04)}
 .work-number{z-index:1;top:17px;left:17px;font-size:9px;letter-spacing:2px;color:#e5ded1}.work-meta{padding:19px 2px 8px;border-bottom:1px solid rgba(185,154,104,.22)}
 .work-meta h3{font-size:20px;letter-spacing:.1px}.work-meta span{font-size:8px;letter-spacing:1.8px;color:#b99a68}
-.work-arrow{width:25px;height:25px;border:1px solid rgba(185,154,104,.5);border-radius:50%;position:relative}.work-arrow:after{content:"↗";position:absolute;inset:0;display:grid;place-items:center;color:#c5a879;font-size:13px}
+.work-arrow{display:none}.work-arrow:after{content:none}
 .booking-section{padding:145px 10vw;grid-template-columns:.88fr 1.12fr;gap:8vw;background:radial-gradient(ellipse at 15% 30%,rgba(116,88,49,.11),transparent 42%),#090908}
 .booking-copy h2{font-size:clamp(49px,5.5vw,76px);line-height:1.02;margin-top:26px}.booking-copy>p{font-size:12px;line-height:2;color:#aaa398;max-width:400px}
 .booking-aside{margin-top:72px;padding-top:22px;border-top:1px solid rgba(185,154,104,.28)}.booking-aside b{font-size:8px;letter-spacing:1.7px;color:#d0c4ae}.booking-aside small{font-size:9px;line-height:1.7;color:#8e887d}
@@ -140,7 +140,7 @@ body{background:#080807;color:var(--white)}
 .intro h2{font-size:clamp(43px,11vw,57px);letter-spacing:-1.2px;margin-bottom:20px}.intro-copy{font-size:12px;line-height:1.9}
 .work-section{padding:82px 6vw}.section-heading{display:block;margin-bottom:32px}.section-heading h2{font-size:47px;margin:12px 0}
 .section-heading p{font-size:10px;line-height:1.9}.work-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 11px}.work-image{aspect-ratio:3/4}
-.work-meta{padding:13px 0 8px}.work-meta h3{font-size:16px}.work-meta span{font-size:7px;letter-spacing:1.2px}.work-arrow{width:22px;height:22px}
+.work-meta{padding:13px 0 8px}.work-meta h3{font-size:16px}.work-meta span{font-size:7px;letter-spacing:1.2px}.work-arrow{display:none}
 .booking-section{padding:82px 5vw;gap:30px}.booking-copy h2{font-size:clamp(45px,11vw,59px);letter-spacing:-1.4px;margin:20px 0}
 .booking-copy>p{font-size:11px;line-height:1.9}.booking-form{padding:24px 17px 22px}
 .form-top{font-size:8px;margin-bottom:23px;padding-bottom:17px}.field-label{font-size:7px;letter-spacing:1.35px;margin:20px 0 8px}
