@@ -105,7 +105,7 @@ export default function Home() {
   return (
     <main>
       <header className="topbar">
-        <a className="brand" href="#home"><span className="brand-mark">O</span><span>ORI<span className="gold">TATTOO</span><small>STUDIO · EST. 2026</small></span></a>
+        <a className="brand" href="#home"><span className="brand-mark" aria-label="OT monogram">OT</span><span>ORI<span className="gold">TATTOO</span><small>STUDIO · EST. 2026</small></span></a>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">MENU</button>
         <nav className={menuOpen ? "nav nav-open" : "nav"}>
           <button type="button" className="language-toggle" onClick={() => setLanguage(language === "el" ? "en" : "el")} aria-label="Change language">{language === "el" ? "EL" : "EN"}</button>
@@ -161,7 +161,7 @@ export default function Home() {
         </form>
       </section>
 
-      <footer className="footer"><a className="brand" href="#home"><span className="brand-mark">O</span><span>ORI<span className="gold">TATTOO</span><small>STUDIO · EST. 2026</small></span></a><p>{tr("ΤΕΧΝΗ ΠΟΥ ΜΕΝΕΙ ΓΙΑ ΠΑΝΤΑ.","ART THAT STAYS FOREVER.")}</p><div className="footer-links"><a href="#work">{tr("PORTFOLIO ","PORTFOLIO ")}</a><a href="#booking">{tr("ΡΑΝΤΕΒΟΥ ","BOOKING ")}</a><a href="/admin">{tr("ΔΙΑΧΕΙΡΙΣΗ ","ADMIN ")}</a></div><small>© 2026 ORI TATTOO STUDIO. ALL RIGHTS RESERVED.</small></footer>
+      <footer className="footer"><a className="brand" href="#home"><span className="brand-mark" aria-label="OT monogram">OT</span><span>ORI<span className="gold">TATTOO</span><small>STUDIO · EST. 2026</small></span></a><p>{tr("ΤΕΧΝΗ ΠΟΥ ΜΕΝΕΙ ΓΙΑ ΠΑΝΤΑ.","ART THAT STAYS FOREVER.")}</p><div className="footer-links"><a href="#work">{tr("PORTFOLIO ","PORTFOLIO ")}</a><a href="#booking">{tr("ΡΑΝΤΕΒΟΥ ","BOOKING ")}</a><a href="/admin">{tr("ΔΙΑΧΕΙΡΙΣΗ ","ADMIN ")}</a></div><small>© 2026 ORI TATTOO STUDIO. ALL RIGHTS RESERVED.</small></footer>
     </main>
   );
 }
