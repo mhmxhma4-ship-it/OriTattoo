@@ -199,3 +199,59 @@ body{background:#080807;color:var(--white)}
   padding:0;
   opacity:.75;
 }
+
+
+/* Atmospheric studio backdrop — layered charcoal, warm light and subtle texture */
+body{
+  background-color:#090908;
+  background-image:
+    radial-gradient(ellipse at 12% 13%,rgba(139,105,59,.13),transparent 34%),
+    radial-gradient(ellipse at 88% 42%,rgba(108,83,49,.09),transparent 32%),
+    radial-gradient(ellipse at 48% 88%,rgba(126,94,55,.08),transparent 38%),
+    repeating-linear-gradient(128deg,rgba(255,255,255,.012) 0,rgba(255,255,255,.012) 1px,transparent 1px,transparent 7px);
+  background-attachment:fixed;
+}
+.intro.section-wrap{
+  background:
+    radial-gradient(ellipse at 12% 45%,rgba(157,119,67,.12),transparent 42%),
+    linear-gradient(112deg,#11100d 0%,#0b0b09 48%,#10100d 100%);
+}
+.work-section{
+  position:relative;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 82% 18%,rgba(150,112,62,.13),transparent 34%),
+    radial-gradient(ellipse at 12% 82%,rgba(100,77,47,.11),transparent 35%),
+    linear-gradient(145deg,#12110e 0%,#0b0b09 52%,#14120e 100%);
+}
+.work-section:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  opacity:.22;
+  pointer-events:none;
+  background:
+    repeating-linear-gradient(135deg,transparent 0 42px,rgba(196,164,111,.055) 43px,transparent 44px 86px),
+    radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.32) 100%);
+}
+.booking-section{
+  background:
+    radial-gradient(ellipse at 8% 18%,rgba(173,130,73,.16),transparent 38%),
+    radial-gradient(ellipse at 92% 84%,rgba(126,96,57,.13),transparent 34%),
+    linear-gradient(120deg,#100f0c 0%,#090908 52%,#12100c 100%);
+}
+.booking-form{
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(177,137,79,.10),transparent 48%),
+    linear-gradient(145deg,rgba(25,23,18,.97),rgba(12,12,10,.98));
+}
+.footer{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(154,116,65,.13),transparent 55%),
+    linear-gradient(180deg,#0d0c0a,#070706);
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero-image{animation:hero-drift 24s ease-in-out infinite alternate}
+  @keyframes hero-drift{from{transform:scale(1.015)}to{transform:scale(1.065)}}
+}
