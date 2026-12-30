@@ -5,6 +5,16 @@ export const metadata: Metadata = {
   title: "ORI TATTOO — Art That Stays",
   description: "Custom tattoo artistry. Explore the portfolio and request your private session.",
   viewport: "width=device-width, initial-scale=1, maximum-scale=1",
+  icons: {
+    icon: [{ url: "/ori-touch-icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/ori-touch-icon.svg", sizes: "512x512", type: "image/svg+xml" }],
+  },
+  appleWebApp: {
+    capable: true,
+    title: "ORI TATTOO",
+    statusBarStyle: "black-translucent",
+  },
+  manifest: "/site.webmanifest",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
