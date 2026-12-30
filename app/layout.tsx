@@ -6,10 +6,8 @@ export const metadata: Metadata = {
   description: "Custom tattoo artistry. Explore the portfolio and request your private session.",
   viewport: "width=device-width, initial-scale=1, maximum-scale=1",
   icons: {
-    icon: [
-      { url: "https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=512&h=512&q=90", sizes: "512x512", type: "image/jpeg" },
-    ],
-    apple: [{ url: "https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=512&h=512&q=90", sizes: "180x180", type: "image/jpeg" }],
+    icon: [{ url: "https://images.pexels.com/photos/20267349/pexels-photo-20267349.jpeg?cs=srgb&dl=pexels-fthdgrl-20267349.jpg&fm=jpg", sizes: "512x512", type: "image/jpeg" }],
+    apple: [{ url: "https://images.pexels.com/photos/20267349/pexels-photo-20267349.jpeg?cs=srgb&dl=pexels-fthdgrl-20267349.jpg&fm=jpg", sizes: "180x180", type: "image/jpeg" }],
   },
   appleWebApp: {
     capable: true,
