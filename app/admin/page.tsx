@@ -6,7 +6,7 @@ import { createBrowserSupabase } from "@/lib/supabase";
 type Booking = {
   id: string; customer_name: string; email: string; phone: string | null;
   service: string; appointment_date: string; appointment_time: string;
-  idea: string; reference_image_path: string | null; status: string; admin_notes: string | null;
+  idea: string; reference_image_path: string | null; reference_image_url?: string | null; status: string; admin_notes: string | null;
 };
 type PortfolioItem = { id: string; title: string; style: string; image_url: string; storage_path: string | null; is_published: boolean };
 const tabs = ["Overview", "Bookings", "Calendar", "Portfolio", "Settings"];
@@ -39,7 +39,13 @@ export default function AdminPage() {
     ]);
     if (b.error) throw b.error;
     if (p.error) throw p.error;
-    setBookings((b.data ?? []) as Booking[]);
+    const bookingRows = (b.data ?? []) as Booking[];
+    const withReferenceUrls = await Promise.all(bookingRows.map(async (booking) => {
+      if (!booking.reference_image_path) return booking;
+      const { data } = await supabase.storage.from("booking-references").createSignedUrl(booking.reference_image_path, 3600);
+      return { ...booking, reference_image_url: data?.signedUrl ?? null };
+    }));
+    setBookings(withReferenceUrls);
     setPortfolio((p.data ?? []) as PortfolioItem[]);
     if (s.data) setSettings({ studio_name: s.data.studio_name, instagram_url: s.data.instagram_url ?? "", contact_phone: s.data.contact_phone ?? "", booking_notice: s.data.booking_notice ?? "" });
     setBlockedDates((d.data ?? []).map((x) => x.date));
@@ -63,8 +69,19 @@ export default function AdminPage() {
   }
 
   useEffect(() => {
-    try { setSupabaseReady(true); void verifyAdmin(); }
-    catch { setMessage("Shto Supabase URL dhe publishable key ne Railway."); setChecking(false); }
+    try {
+      createBrowserSupabase();
+      setSupabaseReady(true);
+      void verifyAdmin().catch(() => {
+        setMessage("Shto Supabase URL dhe publishable key ne Railway.");
+        setSupabaseReady(false);
+        setChecking(false);
+      });
+    } catch {
+      setMessage("Shto Supabase URL dhe publishable key ne Railway.");
+      setSupabaseReady(false);
+      setChecking(false);
+    }
   }, []);
 
   async function login(e: FormEvent<HTMLFormElement>) {
@@ -176,7 +193,7 @@ export default function AdminPage() {
           </div>
         </>}
         {tab === "Bookings" && <div className="admin-panel"><div className="panel-heading"><h2>All booking requests</h2><button className="admin-inline" onClick={()=>void loadData()}>REFRESH ↻</button></div>
-          {bookings.map(b=><article className="booking-detail" key={b.id}><div className="booking-detail-head"><div><b>{b.customer_name}</b><small>{b.email}{b.phone ? " · "+b.phone : ""}</small></div><span className={"status-pill "+b.status}>{b.status.toUpperCase()}</span></div><p>{b.service} · {b.appointment_date} at {String(b.appointment_time).slice(0,5)}</p><p>{b.idea}</p>{b.reference_image_path && <small>Reference photo path: {b.reference_image_path}</small>}<div className="admin-actions"><button onClick={()=>void updateStatus(b.id,"confirmed")} disabled={busy}>Confirm</button><button onClick={()=>void updateStatus(b.id,"completed")} disabled={busy}>Complete</button><button onClick={()=>void updateStatus(b.id,"cancelled")} disabled={busy}>Cancel</button><button onClick={()=>void updateStatus(b.id,"pending")} disabled={busy}>Set pending</button></div></article>)}
+          {bookings.map(b=><article className="booking-detail" key={b.id}><div className="booking-detail-head"><div><b>{b.customer_name}</b><small>{b.email}{b.phone ? " · "+b.phone : ""}</small></div><span className={"status-pill "+b.status}>{b.status.toUpperCase()}</span></div><p>{b.service} · {b.appointment_date} at {String(b.appointment_time).slice(0,5)}</p><p>{b.idea}</p>{b.reference_image_url && <a className="admin-inline" href={b.reference_image_url} target="_blank" rel="noreferrer">OPEN REFERENCE PHOTO ↗</a>}<div className="admin-actions"><button onClick={()=>void updateStatus(b.id,"confirmed")} disabled={busy}>Confirm</button><button onClick={()=>void updateStatus(b.id,"completed")} disabled={busy}>Complete</button><button onClick={()=>void updateStatus(b.id,"cancelled")} disabled={busy}>Cancel</button><button onClick={()=>void updateStatus(b.id,"pending")} disabled={busy}>Set pending</button></div></article>)}
           {!bookings.length && <p className="admin-empty">No bookings yet.</p>}
         </div>}
         {tab === "Calendar" && <div className="admin-panel"><h2>Blocked dates</h2><p className="admin-empty">Block dates when the studio is closed. Booked times are automatically removed from the public booking form.</p><form className="inline-form" onSubmit={addBlockedDate}><input type="date" required value={blockedDate} onChange={e=>setBlockedDate(e.target.value)}/><button className="button button-gold" disabled={busy}>BLOCK DATE</button></form>{blockedDates.map(d=><div className="booking-row" key={d}><b>{d}</b><span>Studio closed</span><button className="admin-inline" onClick={()=>void removeBlockedDate(d)}>REMOVE</button></div>)}</div>}
