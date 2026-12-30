@@ -459,3 +459,114 @@ body{
   .booking-section:before{background-size:340px 340px;opacity:.12}
   .footer:before{background-size:260px 260px;opacity:.1}
 }
+
+
+/* ORI TATTOO — crowned signature logo */
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:15px;
+}
+.brand-emblem{
+  width:72px;
+  height:67px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  position:relative;
+  border:0;
+  border-radius:0;
+  padding:0 2px 3px;
+  color:#d5b77f;
+}
+.brand-emblem:before{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(207,174,119,.75),transparent);
+}
+.brand-emblem:after{display:none}
+.brand-crown-svg{
+  display:block;
+  width:54px;
+  height:27px;
+  margin-bottom:1px;
+  overflow:visible;
+  fill:rgba(195,158,99,.13);
+  stroke:#d4b77f;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  filter:drop-shadow(0 1px 5px rgba(185,154,104,.2));
+}
+.brand-ori{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:29px;
+  line-height:.9;
+  font-weight:600;
+  letter-spacing:2px;
+  color:#e0c596;
+  background:none;
+  -webkit-text-fill-color:initial;
+  text-shadow:0 2px 12px rgba(0,0,0,.4);
+}
+.brand-tattoo{
+  font-family:'DM Sans',sans-serif;
+  font-size:7px;
+  letter-spacing:4px;
+  padding-left:4px;
+  margin-top:5px;
+  color:#c6a878;
+}
+.brand-name{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  white-space:nowrap;
+}
+.brand-name-main{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:clamp(20px,2vw,25px);
+  line-height:1;
+  letter-spacing:1.5px;
+  font-weight:600;
+  color:#eee4d2;
+  text-shadow:0 2px 16px rgba(0,0,0,.35);
+}
+.brand-name-main i{
+  font-style:italic;
+  font-weight:500;
+  color:#c5a879;
+  letter-spacing:1.1px;
+}
+.brand-name small{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:0;
+  color:#a99b83;
+  font-family:'DM Sans',sans-serif;
+  font-size:7px;
+  font-weight:500;
+  letter-spacing:2.2px;
+}
+.brand-name small b{
+  display:inline-block;
+  width:17px;
+  height:1px;
+  background:linear-gradient(90deg,#c5a879,transparent);
+}
+.footer .brand{transform:scale(.96);transform-origin:left center}
+@media(max-width:600px){
+  .brand{gap:10px}
+  .brand-emblem{width:59px;height:58px}
+  .brand-crown-svg{width:46px;height:23px}
+  .brand-ori{font-size:25px;letter-spacing:1.5px}
+  .brand-tattoo{font-size:6px;letter-spacing:3.5px}
+  .brand-name{gap:5px}
+  .brand-name-main{font-size:20px;letter-spacing:1px}
+  .brand-name small{font-size:6px;letter-spacing:1.6px;gap:6px}
+  .brand-name small b{width:12px}
+}
