@@ -157,3 +157,16 @@ body{background:#080807;color:var(--white)}
 .brand-mark{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;letter-spacing:-2.2px;padding-right:2px;color:#c5a879;border-radius:50%;border:1px solid rgba(197,168,121,.85);position:relative;text-shadow:0 0 16px rgba(197,168,121,.16)}
 .brand-mark:after{content:"";position:absolute;inset:4px;border:1px solid rgba(197,168,121,.22);border-radius:50%;pointer-events:none}
 @media(max-width:600px){.brand-mark{font-size:13px;letter-spacing:-2px}}
+
+
+/* ORI TATTOO — refined signature wordmark */
+.brand{gap:14px;letter-spacing:0}
+.brand-emblem{width:62px;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;color:#c7a46d;line-height:1}
+.brand-crown{font-family:Georgia,serif;font-size:15px;line-height:12px;margin-bottom:-1px;color:#d9bd8c;text-shadow:0 1px 10px rgba(197,168,121,.2)}
+.brand-ori{font-family:'Playfair Display',Georgia,serif;font-size:29px;font-weight:500;letter-spacing:1px;line-height:.9;background:linear-gradient(180deg,#f1ddb2 0%,#b88c4e 48%,#e0c18c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 5px 18px rgba(0,0,0,.25)}
+.brand-tattoo{font-family:'DM Sans',sans-serif;font-size:7px;font-weight:500;letter-spacing:4.1px;padding-left:4px;margin-top:5px;color:#d0b27f}
+.brand-emblem:before,.brand-emblem:after{content:"";position:absolute;top:31px;width:10px;height:1px;background:linear-gradient(90deg,transparent,#b99a68)}
+.brand-emblem:before{left:-1px}
+.brand-emblem:after{right:-1px;transform:scaleX(-1)}
+.footer .brand-emblem{transform:scale(.94);transform-origin:left center}
+@media(max-width:600px){.brand{gap:10px}.brand-emblem{width:54px;height:52px}.brand-ori{font-size:25px}.brand-tattoo{font-size:6px;letter-spacing:3.6px}}
