@@ -8,9 +8,9 @@
   "theme_color": "#11100e",
   "icons": [
     {
-      "src": "/ori-touch-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=512&h=512&q=90",
+      "sizes": "512x512",
+      "type": "image/jpeg",
       "purpose": "any"
     }
   ]
