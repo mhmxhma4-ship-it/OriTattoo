@@ -151,3 +151,9 @@ body{background:#080807;color:var(--white)}
 .submit-button{margin-top:22px}.footer{padding:42px 7vw 25px}.footer>p{font-size:13px;margin:22px 0}
 .footer-links{gap:18px;margin:22px 0;flex-wrap:wrap}.footer>small{font-size:7px;line-height:1.8}
 }
+
+
+/* OT monogram identity */
+.brand-mark{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;letter-spacing:-2.2px;padding-right:2px;color:#c5a879;border-radius:50%;border:1px solid rgba(197,168,121,.85);position:relative;text-shadow:0 0 16px rgba(197,168,121,.16)}
+.brand-mark:after{content:"";position:absolute;inset:4px;border:1px solid rgba(197,168,121,.22);border-radius:50%;pointer-events:none}
+@media(max-width:600px){.brand-mark{font-size:13px;letter-spacing:-2px}}
