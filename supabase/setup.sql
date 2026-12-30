@@ -27,6 +27,10 @@ create table if not exists public.bookings (
 create index if not exists bookings_date_status_idx
   on public.bookings (appointment_date, status, appointment_time);
 
+create unique index if not exists bookings_active_slot_unique
+  on public.bookings (appointment_date, appointment_time)
+  where status in ('pending', 'confirmed');
+
 create table if not exists public.portfolio_items (
   id uuid primary key default gen_random_uuid(),
   title text not null,
@@ -72,6 +76,12 @@ grant select on public.blocked_dates to anon, authenticated;
 grant insert, update, delete on public.blocked_dates to authenticated;
 grant select on public.studio_settings to anon, authenticated;
 grant update on public.studio_settings to authenticated;
+
+create policy "Studio admins can read their own admin record"
+  on public.studio_admins for select to authenticated using (user_id = (select auth.uid()));
+
+create policy "Visitors can check occupied time slots"
+  on public.bookings for select to anon using (status in ('pending', 'confirmed'));
 
 create policy "Visitors can submit booking requests"
   on public.bookings for insert to anon with check (
