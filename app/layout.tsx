@@ -7,10 +7,10 @@ export const metadata: Metadata = {
   viewport: "width=device-width, initial-scale=1, maximum-scale=1",
   icons: {
     icon: [
-      { url: "/apple-touch-icon.png", sizes: "512x512", type: "image/png" },
+      { url: "/ori-touch-icon.svg", sizes: "512x512", type: "image/png" },
       { url: "/ori-touch-icon.svg", type: "image/svg+xml" },
     ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: "/ori-touch-icon.svg", sizes: "180x180", type: "image/png" }],
   },
   appleWebApp: {
     capable: true,
