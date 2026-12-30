@@ -36,6 +36,13 @@ export default function Home() {
   const [language, setLanguage] = useState<"el" | "en">("el");
   const tr = (greek: string, english: string) => language === "el" ? greek : english;
 
+  // Always open the homepage at the hero, never at a previously restored booking scroll position.
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+    if (window.location.hash) window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, []);
+
   useEffect(() => {
     let active = true;
     fetch("/api/availability?date=" + encodeURIComponent(date))
