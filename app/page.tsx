@@ -128,7 +128,7 @@ export default function Home() {
 
       <section className="intro section-wrap" id="studio">
         <div className="section-kicker">{tr("01 / Η ΦΙΛΟΣΟΦΙΑ","01 / THE PHILOSOPHY")}</div>
-        <div><h2>{tr("Περισσότερο από μελάνι.","More than ink.")}<br/><em>{tr("Ένα κομμάτι σου.","A piece of you.")}</em></h2><p className="intro-copy">{tr("Κάθε tattoo ξεκινά με μια συζήτηση. Παίρνουμε την ιδέα σας και τη μετατρέπουμε σε ένα έργο τέχνης φτιαγμένο για εσάς.","Every tattoo begins with a conversation. We take your idea, shape it with intention, and turn it into artwork made to live with you.")}</p><a className="under-link" href="#booking">START YOUR STORY <span>↗</span></a></div>
+        <div><h2>{tr("Περισσότερο από μελάνι.","More than ink.")}<br/><em>{tr("Ένα κομμάτι σου.","A piece of you.")}</em></h2><p className="intro-copy">{tr("Κάθε tattoo ξεκινά με μια συζήτηση. Παίρνουμε την ιδέα σας και τη μετατρέπουμε σε ένα έργο τέχνης φτιαγμένο για εσάς.","Every tattoo begins with a conversation. We take your idea, shape it with intention, and turn it into artwork made to live with you.")}</p><a className="under-link" href="#booking">{tr("ΞΕΚΙΝΗΣΤΕ ΤΗΝ ΙΣΤΟΡΙΑ ΣΑΣ","START YOUR STORY")} <span>↗</span></a></div>
         <div className="intro-seal"><span>ORI</span><small>ART · CRAFT · IDENTITY</small></div>
       </section>
 
@@ -141,7 +141,7 @@ export default function Home() {
       <section className="booking-section" id="booking">
         <div className="booking-copy"><div className="section-kicker">{tr("03 / ΚΑΝΤΕ ΤΟ ΠΡΟΣΩΠΙΚΟ","03 / MAKE IT PERSONAL")}</div><h2>{tr("Η ΙΔΕΑ ΣΑΣ.","YOUR IDEA.")}<br/><em>{tr("ΤΟ ΡΑΝΤΕΒΟΥ ΣΑΣ.","YOUR SESSION.")}</em></h2><p>{tr("Πείτε μας τι έχετε στο μυαλό σας. Επιλέξτε ημερομηνία και ώρα και στείλτε αίτημα κράτησης. Το studio θα επιβεβαιώσει το ραντεβού σας.","Tell us what you have in mind. Choose a preferred date and time, and send a booking request. The studio will confirm your appointment.")}</p><div className="booking-aside"><span>✳</span><div><b>{tr("ΚΑΘΕ ΕΡΓΟ ΞΕΚΙΝΑ ΜΕ ΜΙΑ ΣΥΖΗΤΗΣΗ","EVERY PIECE STARTS WITH A CONVERSATION")}</b><small>{tr("Custom σχέδια · Προσωπική συμβουλευτική · Προσεγμένη τέχνη","Custom concepts · Personal consultation · Careful craft")}</small></div></div></div>
         <form className="booking-form" onSubmit={submitBooking}>
-          {sent ? <div className="success-state"><div className="success-icon">✓</div><div className="section-kicker">{tr("ΤΟ ΑΙΤΗΜΑ ΕΛΗΦΘΗ","REQUEST RECEIVED")}</div><h3>{tr("ΕΥΧΑΡΙΣΤΟΥΜΕ, {name.toUpperCase()}.","THANK YOU, {name.toUpperCase()}.")}</h3><p>{tr("Το αίτημά σας αποθηκεύτηκε. Το studio θα επικοινωνήσει μαζί σας για επιβεβαίωση.","Your request has been saved. The studio will contact you to confirm the appointment.")}</p><button type="button" className="button button-outline" onClick={() => { setSent(false); setName(""); setEmail(""); setPhone(""); setIdea(""); setReference(null); }}>{tr("ΝΕΟ ΑΙΤΗΜΑ","NEW REQUEST")}</button></div> : <>
+          {sent ? <div className="success-state"><div className="success-icon">✓</div><div className="section-kicker">{tr("ΤΟ ΑΙΤΗΜΑ ΕΛΗΦΘΗ","REQUEST RECEIVED")}</div><h3>{language === "el" ? `ΕΥΧΑΡΙΣΤΟΥΜΕ, ${name.toUpperCase()}.` : `THANK YOU, ${name.toUpperCase()}.`}</h3><p>{tr("Το αίτημά σας αποθηκεύτηκε. Το studio θα επικοινωνήσει μαζί σας για επιβεβαίωση.","Your request has been saved. The studio will contact you to confirm the appointment.")}</p><button type="button" className="button button-outline" onClick={() => { setSent(false); setName(""); setEmail(""); setPhone(""); setIdea(""); setReference(null); }}>{tr("ΝΕΟ ΑΙΤΗΜΑ","NEW REQUEST")}</button></div> : <>
             <div className="form-top"><span>{tr("ΑΙΤΗΜΑ ΡΑΝΤΕΒΟΥ","BOOKING REQUEST")}</span><span>01 — 04</span></div>
             <label className="field-label" htmlFor="service">{tr("ΕΠΙΛΕΞΤΕ ΥΠΗΡΕΣΙΑ","SELECT A SERVICE")}</label>
             <select id="service" value={service} onChange={e => setService(e.target.value)}>{services.map(s => <option key={s}>{s}</option>)}</select>
@@ -162,7 +162,7 @@ export default function Home() {
         </form>
       </section>
 
-      <footer className="footer"><a className="brand" href="#home"><span className="brand-mark">O</span><span>ORI<span className="gold">TATTOO</span><small>STUDIO · EST. 2026</small></span></a><p>{tr("ΤΕΧΝΗ ΠΟΥ ΜΕΝΕΙ ΓΙΑ ΠΑΝΤΑ.","ART THAT STAYS FOREVER.")}</p><div className="footer-links"><a href="#work">{tr("PORTFOLIO ↗","PORTFOLIO ↗")}</a><a href="#booking">BOOKING ↗</a><a href="/admin">ADMIN ↗</a></div><small>© 2026 ORI TATTOO STUDIO. ALL RIGHTS RESERVED.</small></footer>
+      <footer className="footer"><a className="brand" href="#home"><span className="brand-mark">O</span><span>ORI<span className="gold">TATTOO</span><small>STUDIO · EST. 2026</small></span></a><p>{tr("ΤΕΧΝΗ ΠΟΥ ΜΕΝΕΙ ΓΙΑ ΠΑΝΤΑ.","ART THAT STAYS FOREVER.")}</p><div className="footer-links"><a href="#work">{tr("PORTFOLIO ↗","PORTFOLIO ↗")}</a><a href="#booking">{tr("ΡΑΝΤΕΒΟΥ ↗","BOOKING ↗")}</a><a href="/admin">{tr("ΔΙΑΧΕΙΡΙΣΗ ↗","ADMIN ↗")}</a></div><small>© 2026 ORI TATTOO STUDIO. ALL RIGHTS RESERVED.</small></footer>
     </main>
   );
 }
