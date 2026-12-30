@@ -42,28 +42,25 @@
 .language-toggle{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:11px 14px;font-size:10px;font-weight:700;letter-spacing:1px;cursor:pointer;white-space:nowrap}.language-toggle:hover{background:var(--gold);color:#17140f}@media(max-width:850px){.language-toggle{align-self:flex-start}}
 
 
-/* Compact date field: keep the native date control aligned with the other booking fields */
+/* Match the date field dimensions to every other booking input */
 .booking-form #date{
   display:block;
   width:100%;
   max-width:100%;
   min-width:0;
-  height:40px;
-  min-height:40px;
-  padding:8px 10px;
+  height:44px;
+  min-height:44px;
+  padding:14px;
   box-sizing:border-box;
-  font-size:11px;
-  line-height:1.2;
+  font:12px 'DM Sans',sans-serif;
+  line-height:normal;
   appearance:none;
   -webkit-appearance:none;
-  overflow:hidden;
+  border-radius:0;
 }
 .booking-form #date::-webkit-calendar-picker-indicator{
-  width:15px;
-  height:15px;
-  padding:0;
+  width:14px;
+  height:14px;
   margin:0;
-}
-@media(max-width:600px){
-  .booking-form #date{height:38px;min-height:38px;padding:7px 9px;font-size:11px}
+  padding:0;
 }
