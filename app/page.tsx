@@ -36,11 +36,28 @@ export default function Home() {
   const [language, setLanguage] = useState<"el" | "en">("el");
   const tr = (greek: string, english: string) => language === "el" ? greek : english;
 
-  // Always open the homepage at the hero, never at a previously restored booking scroll position.
+  // Force a fresh homepage visit to start at the hero, including browser back/forward restoration.
   useEffect(() => {
     if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
-    if (window.location.hash) window.history.replaceState(null, "", window.location.pathname + window.location.search);
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    const forceHeroTop = () => {
+      if (window.location.hash) window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      const root = document.documentElement;
+      const previousBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      window.scrollTo(0, 0);
+      requestAnimationFrame(() => window.scrollTo(0, 0));
+      window.setTimeout(() => {
+        window.scrollTo(0, 0);
+        root.style.scrollBehavior = previousBehavior;
+      }, 120);
+    };
+    forceHeroTop();
+    const frame = requestAnimationFrame(() => requestAnimationFrame(forceHeroTop));
+    window.addEventListener("pageshow", forceHeroTop);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pageshow", forceHeroTop);
+    };
   }, []);
 
   useEffect(() => {
