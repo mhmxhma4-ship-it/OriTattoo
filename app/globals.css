@@ -255,3 +255,92 @@ body{
   .hero-image{animation:hero-drift 24s ease-in-out infinite alternate}
   @keyframes hero-drift{from{transform:scale(1.015)}to{transform:scale(1.065)}}
 }
+
+
+/* TATTOO STUDIO ART DIRECTION — ink, flash and sketch atmosphere */
+:root{
+  --bg:#171613;
+  --panel:#211f1a;
+  --line:#494136;
+  --gold:#b99a68;
+  --white:#eee9df;
+}
+body{
+  background-color:#171613;
+  background-image:
+    radial-gradient(ellipse at 18% 8%,rgba(180,157,120,.12),transparent 36%),
+    radial-gradient(ellipse at 85% 50%,rgba(93,83,67,.16),transparent 38%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px);
+}
+/* Make the studio introduction feel like a tattoo artist's sketchbook */
+.intro.section-wrap{
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    linear-gradient(105deg,rgba(30,28,24,.98),rgba(22,21,18,.96)),
+    repeating-linear-gradient(135deg,transparent 0 18px,rgba(255,255,255,.025) 19px,transparent 20px);
+}
+.intro.section-wrap:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:390px;
+  height:490px;
+  right:5%;
+  top:50%;
+  transform:translateY(-50%) rotate(8deg);
+  opacity:.17;
+  pointer-events:none;
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 460' fill='none' stroke='%23d2c4aa' stroke-width='1.5'%3E%3Cpath d='M180 420C92 350 70 274 116 218c22-27 53-37 64-70 11 33 42 43 64 70 46 56 24 132-64 202Z'/%3E%3Cpath d='M180 390c-53-49-67-104-35-143 16-19 31-22 35-49 4 27 19 30 35 49 32 39 18 94-35 143Z'/%3E%3Cpath d='M180 198c-48-34-47-81-11-94 5-24 34-32 48-8 35 4 38 51-7 102M169 104c-16-29-4-48 18-56 2 22-4 40-18 56ZM217 97c24-24 46-19 55-1-20 12-38 12-55 1Z'/%3E%3Cpath d='M180 420c-18-54-18-112 0-174 18 62 18 120 0 174ZM110 274c-47-1-68-25-67-53 34-3 56 15 67 53ZM250 274c47-1 68-25 67-53-34-3-56 15-67 53Z'/%3E%3Cpath d='M95 350c-39-15-54-42-43-67 29 8 45 29 43 67ZM265 350c39-15 54-42 43-67-29 8-45 29-43 67ZM180 30V5M180 455v-25M48 180l-20-10M312 180l20-10'/%3E%3C/svg%3E");
+}
+.intro-seal{background:rgba(9,9,8,.28)}
+/* Replace empty geometric backdrop with layered ink-wash atmosphere */
+.work-section{
+  background:
+    radial-gradient(ellipse at 8% 20%,rgba(190,174,145,.10),transparent 35%),
+    radial-gradient(ellipse at 92% 78%,rgba(111,91,65,.18),transparent 38%),
+    linear-gradient(135deg,#24221d 0%,#171613 52%,#211e18 100%);
+}
+.work-section:before{
+  opacity:.12;
+  background:
+    radial-gradient(ellipse at 25% 35%,rgba(226,216,197,.16),transparent 22%),
+    radial-gradient(ellipse at 78% 66%,rgba(226,216,197,.11),transparent 28%),
+    repeating-linear-gradient(115deg,transparent 0 75px,rgba(225,213,190,.045) 76px,transparent 78px 150px);
+}
+.work-image{background:#29251f;border-color:rgba(220,205,177,.2)}
+.work-image img{filter:grayscale(.82) sepia(.12) contrast(1.08)}
+.work-card:hover .work-image img{filter:grayscale(.25) sepia(.12) contrast(1.05)}
+/* Booking should feel like a warm artist's workbench, not a black box */
+.booking-section{
+  background:
+    radial-gradient(ellipse at 8% 20%,rgba(171,143,101,.15),transparent 38%),
+    radial-gradient(ellipse at 92% 80%,rgba(120,101,75,.14),transparent 35%),
+    linear-gradient(120deg,#211f1a,#171613 55%,#242019);
+}
+.booking-form{
+  background:linear-gradient(145deg,rgba(42,39,32,.98),rgba(27,25,21,.98));
+  border-color:rgba(185,154,104,.42);
+}
+.booking-form select,.booking-form input,.booking-form textarea{
+  background:#24221c;
+  border-color:#4a4337;
+}
+.booking-form select:focus,.booking-form input:focus,.booking-form textarea:focus{background:#2b281f}
+.footer{background:linear-gradient(180deg,#1c1a16,#11100e)}
+/* Ink-black details and paper-like contrast */
+.section-kicker,.eyebrow{color:#d0b98f}
+.hero-image{filter:grayscale(.82) sepia(.12) contrast(1.12);opacity:.66}
+.hero-shade{
+  background:
+    linear-gradient(90deg,rgba(12,11,9,.94) 0%,rgba(12,11,9,.82) 31%,rgba(12,11,9,.28) 75%,rgba(12,11,9,.18) 100%),
+    linear-gradient(0deg,#171613 0%,transparent 25%);
+}
+@media(max-width:600px){
+  .intro.section-wrap:before{width:230px;height:310px;right:-55px;top:66%;opacity:.12}
+  .hero-image{opacity:.58}
+  .hero-shade{background:linear-gradient(90deg,rgba(12,11,9,.92),rgba(12,11,9,.58)),linear-gradient(0deg,#171613,transparent 45%)}
+}
