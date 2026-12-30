@@ -106,9 +106,9 @@ export default function Home() {
     <main>
       <header className="topbar">
         <a className="brand" href="#home"><span className="brand-mark">O</span><span>ORI<span className="gold">TATTOO</span><small>STUDIO · EST. 2026</small></span></a>
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">☰</button>
+        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">MENU</button>
         <nav className={menuOpen ? "nav nav-open" : "nav"}>
-          <button type="button" className="language-toggle" onClick={() => setLanguage(language === "el" ? "en" : "el")} aria-label="Change language">{language === "el" ? "🇬🇷 ΕΛ" : "🇬🇧 EN"}</button>
+          <button type="button" className="language-toggle" onClick={() => setLanguage(language === "el" ? "en" : "el")} aria-label="Change language">{language === "el" ? "EL" : "EN"}</button>
           <a href="#work" onClick={() => setMenuOpen(false)}>{tr("ΕΡΓΑ","THE WORK")}</a><a href="#studio" onClick={() => setMenuOpen(false)}>{tr("ΤΟ STUDIO","THE STUDIO")}</a><a href="#booking" onClick={() => setMenuOpen(false)}>{tr("ΡΑΝΤΕΒΟΥ","BOOKING")}</a>
           <a className="nav-cta" href="#booking" onClick={() => setMenuOpen(false)}>BOOK A SESSION <span></span></a>
         </nav>
@@ -139,7 +139,7 @@ export default function Home() {
       </section>
 
       <section className="booking-section" id="booking">
-        <div className="booking-copy"><div className="section-kicker">{tr("03 / ΚΑΝΤΕ ΤΟ ΠΡΟΣΩΠΙΚΟ","03 / MAKE IT PERSONAL")}</div><h2>{tr("Η ΙΔΕΑ ΣΑΣ.","YOUR IDEA.")}<br/><em>{tr("ΤΟ ΡΑΝΤΕΒΟΥ ΣΑΣ.","YOUR SESSION.")}</em></h2><p>{tr("Πείτε μας τι έχετε στο μυαλό σας. Επιλέξτε ημερομηνία και ώρα και στείλτε αίτημα κράτησης. Το studio θα επιβεβαιώσει το ραντεβού σας.","Tell us what you have in mind. Choose a preferred date and time, and send a booking request. The studio will confirm your appointment.")}</p><div className="booking-aside"><span>✳</span><div><b>{tr("ΚΑΘΕ ΕΡΓΟ ΞΕΚΙΝΑ ΜΕ ΜΙΑ ΣΥΖΗΤΗΣΗ","EVERY PIECE STARTS WITH A CONVERSATION")}</b><small>{tr("Custom σχέδια · Προσωπική συμβουλευτική · Προσεγμένη τέχνη","Custom concepts · Personal consultation · Careful craft")}</small></div></div></div>
+        <div className="booking-copy"><div className="section-kicker">{tr("03 / ΚΑΝΤΕ ΤΟ ΠΡΟΣΩΠΙΚΟ","03 / MAKE IT PERSONAL")}</div><h2>{tr("Η ΙΔΕΑ ΣΑΣ.","YOUR IDEA.")}<br/><em>{tr("ΤΟ ΡΑΝΤΕΒΟΥ ΣΑΣ.","YOUR SESSION.")}</em></h2><p>{tr("Πείτε μας τι έχετε στο μυαλό σας. Επιλέξτε ημερομηνία και ώρα και στείλτε αίτημα κράτησης. Το studio θα επιβεβαιώσει το ραντεβού σας.","Tell us what you have in mind. Choose a preferred date and time, and send a booking request. The studio will confirm your appointment.")}</p><div className="booking-aside"><div><b>{tr("ΚΑΘΕ ΕΡΓΟ ΞΕΚΙΝΑ ΜΕ ΜΙΑ ΣΥΖΗΤΗΣΗ","EVERY PIECE STARTS WITH A CONVERSATION")}</b><small>{tr("Custom σχέδια · Προσωπική συμβουλευτική · Προσεγμένη τέχνη","Custom concepts · Personal consultation · Careful craft")}</small></div></div></div>
         <form className="booking-form" onSubmit={submitBooking}>
           {sent ? <div className="success-state"><div className="success-icon">✓</div><div className="section-kicker">{tr("ΤΟ ΑΙΤΗΜΑ ΕΛΗΦΘΗ","REQUEST RECEIVED")}</div><h3>{language === "el" ? `ΕΥΧΑΡΙΣΤΟΥΜΕ, ${name.toUpperCase()}.` : `THANK YOU, ${name.toUpperCase()}.`}</h3><p>{tr("Το αίτημά σας αποθηκεύτηκε. Το studio θα επικοινωνήσει μαζί σας για επιβεβαίωση.","Your request has been saved. The studio will contact you to confirm the appointment.")}</p><button type="button" className="button button-outline" onClick={() => { setSent(false); setName(""); setEmail(""); setPhone(""); setIdea(""); setReference(null); }}>{tr("ΝΕΟ ΑΙΤΗΜΑ","NEW REQUEST")}</button></div> : <>
             <div className="form-top"><span>{tr("ΑΙΤΗΜΑ ΡΑΝΤΕΒΟΥ","BOOKING REQUEST")}</span><span>01 — 04</span></div>
