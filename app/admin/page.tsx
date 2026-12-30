@@ -197,7 +197,7 @@ export default function AdminPage() {
           {!bookings.length && <p className="admin-empty">No bookings yet.</p>}
         </div>}
         {tab === "Clients" && <div className="admin-panel"><div className="panel-heading"><h2>Client directory</h2><span>{new Set(bookings.map((b) => b.email)).size} CLIENTS</span></div>
-          {[...new Map(bookings.map((b) => [b.email, b])).values()].map(client=><div className="booking-row" key={client.email}><div><b>{client.customer_name}</b><small>{client.email}{client.phone ? " · "+client.phone : ""}</small></div><span>{bookings.filter((b)=>b.email===client.email).length} booking(s)</span><button className="admin-inline" onClick={()=>setTab("Bookings")}>VIEW BOOKINGS</button></div>)}
+          {[...new Map(bookings.map((b) => [b.email, b] as const)).values()].map(client=><div className="booking-row" key={client.email}><div><b>{client.customer_name}</b><small>{client.email}{client.phone ? " · "+client.phone : ""}</small></div><span>{bookings.filter((b)=>b.email===client.email).length} booking(s)</span><button className="admin-inline" onClick={()=>setTab("Bookings")}>VIEW BOOKINGS</button></div>)}
           {!bookings.length && <p className="admin-empty">Clients will appear after the first booking request.</p>}
         </div>}
         {tab === "Calendar" && <div className="admin-panel"><h2>Upcoming calendar</h2>
