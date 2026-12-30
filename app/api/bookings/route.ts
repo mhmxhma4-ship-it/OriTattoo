@@ -36,7 +36,7 @@ export async function POST(request: Request) {
     }
 
     const selected = new Date(date + "T00:00:00.000Z");
-    if (Number.isNaN(selected.getTime()) || selected.toISOString().slice(0, 10) !== date) {
+    if (Number.isNaN(selected.getTime()) || selected.toISOString().slice(0, 10) !== date || date < new Date().toISOString().slice(0, 10)) {
       return NextResponse.json({ error: "Data nuk eshte e vlefshme." }, { status: 400 });
     }
 
@@ -67,6 +67,9 @@ export async function POST(request: Request) {
       status: "pending",
     });
 
+    if (error?.code === "23505") {
+      return NextResponse.json({ error: "Ky orar sapo u rezervua. Zgjidh nje orar tjeter." }, { status: 409 });
+    }
     if (error) {
       return NextResponse.json({ error: "Rezervimi nuk u ruajt. Provo perseri." }, { status: 500 });
     }
