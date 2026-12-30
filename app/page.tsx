@@ -135,8 +135,7 @@ export default function Home() {
       <section className="work-section" id="work">
         <div className="section-heading"><div><div className="section-kicker">{tr("02 / ΕΠΙΛΕΓΜΕΝΑ ΕΡΓΑ","02 / SELECTED WORK")}</div><h2>{tr("ΤΟ ","THE ")}<em>PORTFOLIO</em></h2></div><p>{tr("Μια συλλογή έργων, το καθένα με τη δική του ιστορία.","A selection of pieces, each with its own story.")}<br/>{tr("Η δική σας ιδέα μπορεί να είναι η επόμενη.","Your idea could be the next one.")}</p></div>
         <div className="work-grid">{works.map((work, i) => <article className="work-card" key={work.title}><div className="work-image"><img src={work.image_url} alt={work.title}/><span className="work-number">0{i + 1}</span></div><div className="work-meta"><div><h3>{work.title}</h3><span>{work.style}</span></div><span className="work-arrow"></span></div></article>)}</div>
-        <p className="portfolio-note">{tr("Αντικαταστήστε τις ενδεικτικές φωτογραφίες με τα πραγματικά έργα του καλλιτέχνη.","Replace the sample images with the artist's own tattoo photographs.")}</p>
-      </section>
+</section>
 
       <section className="booking-section" id="booking">
         <div className="booking-copy"><div className="section-kicker">{tr("03 / ΚΑΝΤΕ ΤΟ ΠΡΟΣΩΠΙΚΟ","03 / MAKE IT PERSONAL")}</div><h2>{tr("Η ΙΔΕΑ ΣΑΣ.","YOUR IDEA.")}<br/><em>{tr("ΤΟ ΡΑΝΤΕΒΟΥ ΣΑΣ.","YOUR SESSION.")}</em></h2><p>{tr("Πείτε μας τι έχετε στο μυαλό σας. Επιλέξτε ημερομηνία και ώρα και στείλτε αίτημα κράτησης. Το studio θα επιβεβαιώσει το ραντεβού σας.","Tell us what you have in mind. Choose a preferred date and time, and send a booking request. The studio will confirm your appointment.")}</p><div className="booking-aside"><div><b>{tr("ΚΑΘΕ ΕΡΓΟ ΞΕΚΙΝΑ ΜΕ ΜΙΑ ΣΥΖΗΤΗΣΗ","EVERY PIECE STARTS WITH A CONVERSATION")}</b><small>{tr("Custom σχέδια · Προσωπική συμβουλευτική · Προσεγμένη τέχνη","Custom concepts · Personal consultation · Careful craft")}</small></div></div></div>
