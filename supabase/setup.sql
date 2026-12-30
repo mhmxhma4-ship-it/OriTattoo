@@ -66,9 +66,11 @@ alter table public.blocked_dates enable row level security;
 alter table public.studio_settings enable row level security;
 
 -- Explicit grants: public visitors can only create bookings and read availability columns.
-grant select (appointment_date, appointment_time, status), insert
-  on public.bookings to anon;
-grant select, update, delete on public.bookings to authenticated;
+revoke all on public.bookings from anon, authenticated;
+grant select (appointment_date, appointment_time, status)
+  on table public.bookings to anon;
+grant insert on table public.bookings to anon;
+grant select, update, delete on table public.bookings to authenticated;
 grant select on public.studio_admins to authenticated;
 grant select on public.portfolio_items to anon, authenticated;
 grant insert, update, delete on public.portfolio_items to authenticated;
