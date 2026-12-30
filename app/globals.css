@@ -40,3 +40,11 @@
 @media(max-width:600px){.login-card{padding:25px}.portfolio-upload{grid-template-columns:1fr}.portfolio-upload input[type=file]{grid-column:auto}.admin-portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.inline-form{flex-direction:column}.booking-detail-head{align-items:flex-start}}
 
 .language-toggle{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:11px 14px;font-size:10px;font-weight:700;letter-spacing:1px;cursor:pointer;white-space:nowrap}.language-toggle:hover{background:var(--gold);color:#17140f}@media(max-width:850px){.language-toggle{align-self:flex-start}}
+
+
+/* Keep the date picker fully inside the booking card on mobile */
+*,*::before,*::after{box-sizing:border-box}
+.booking-form{min-width:0;width:100%;max-width:100%}
+.booking-form #date{display:block;width:100%;max-width:100%;min-width:0;height:48px;padding:12px;box-sizing:border-box;appearance:none;-webkit-appearance:none;overflow:hidden}
+.booking-form input,.booking-form select,.booking-form textarea{min-width:0;max-width:100%;box-sizing:border-box}
+@media(max-width:600px){.booking-form{padding:22px 14px}.booking-form #date{font-size:13px}}
