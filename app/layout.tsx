@@ -6,8 +6,11 @@ export const metadata: Metadata = {
   description: "Custom tattoo artistry. Explore the portfolio and request your private session.",
   viewport: "width=device-width, initial-scale=1, maximum-scale=1",
   icons: {
-    icon: [{ url: "/ori-touch-icon.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/ori-touch-icon.svg", sizes: "512x512", type: "image/svg+xml" }],
+    icon: [
+      { url: "/apple-touch-icon.png", sizes: "512x512", type: "image/png" },
+      { url: "/ori-touch-icon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   appleWebApp: {
     capable: true,
