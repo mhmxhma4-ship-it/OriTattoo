@@ -1,0 +1,17 @@
+{
+  "name": "ORI TATTOO",
+  "short_name": "ORI TATTOO",
+  "description": "ORI TATTOO — Art That Stays",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#11100e",
+  "theme_color": "#11100e",
+  "icons": [
+    {
+      "src": "/ori-touch-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
