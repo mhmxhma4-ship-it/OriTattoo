@@ -117,20 +117,36 @@ create policy "Public can view published portfolio"
     )
   );
 
-create policy "Studio admins can manage portfolio"
-  on public.portfolio_items for all to authenticated using (
+create policy "Studio admins can insert portfolio"
+  on public.portfolio_items for insert to authenticated with check (
+    exists (select 1 from public.studio_admins a where a.user_id = (select auth.uid()))
+  );
+create policy "Studio admins can update portfolio"
+  on public.portfolio_items for update to authenticated using (
     exists (select 1 from public.studio_admins a where a.user_id = (select auth.uid()))
   ) with check (
+    exists (select 1 from public.studio_admins a where a.user_id = (select auth.uid()))
+  );
+create policy "Studio admins can delete portfolio"
+  on public.portfolio_items for delete to authenticated using (
     exists (select 1 from public.studio_admins a where a.user_id = (select auth.uid()))
   );
 
 create policy "Public can view blocked dates"
   on public.blocked_dates for select to anon, authenticated using (true);
 
-create policy "Studio admins can manage blocked dates"
-  on public.blocked_dates for all to authenticated using (
+create policy "Studio admins can insert blocked dates"
+  on public.blocked_dates for insert to authenticated with check (
+    exists (select 1 from public.studio_admins a where a.user_id = (select auth.uid()))
+  );
+create policy "Studio admins can update blocked dates"
+  on public.blocked_dates for update to authenticated using (
     exists (select 1 from public.studio_admins a where a.user_id = (select auth.uid()))
   ) with check (
+    exists (select 1 from public.studio_admins a where a.user_id = (select auth.uid()))
+  );
+create policy "Studio admins can delete blocked dates"
+  on public.blocked_dates for delete to authenticated using (
     exists (select 1 from public.studio_admins a where a.user_id = (select auth.uid()))
   );
 
