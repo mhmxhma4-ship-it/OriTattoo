@@ -168,7 +168,7 @@ export default function AdminPage() {
         <label className="field-label" htmlFor="admin-password">PASSWORD</label><input id="admin-password" type="password" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Password"/>
         {message && <p className="form-error">{message}</p>}
         <button className="button button-gold submit-button" disabled={busy || !supabaseReady}>{busy ? "PLEASE WAIT…" : "SIGN IN"}</button>
-        <a className="back-site" href="/">← Back to website</a>
+        <a className="back-site" href="/"> Back to website</a>
       </form>
     </main>
   );
@@ -179,7 +179,7 @@ export default function AdminPage() {
     <main className="admin-shell">
       <aside className="admin-side"><a className="brand" href="/"><span className="brand-mark">O</span><span>ORI<span className="gold">TATTOO</span><small>STUDIO ADMIN</small></span></a><div className="admin-label">WORKSPACE</div>
         {tabs.map(t=><button key={t} onClick={()=>setTab(t)} className={tab===t?"admin-tab active":"admin-tab"}>{t==="Overview"?"◫":t==="Bookings"?"▤":t==="Calendar"?"▦":t==="Portfolio"?"▧":"⚙"}　{t}</button>)}
-        <button className="back-site" onClick={logout}>Sign out ↗</button><a className="back-site" href="/">← Back to website</a>
+        <button className="back-site" onClick={logout}>Sign out </button><a className="back-site" href="/"> Back to website</a>
       </aside>
       <section className="admin-main">
         <div className="admin-top"><span>STUDIO MANAGEMENT / {tab.toUpperCase()}</span><span className="admin-user">OWNER ●</span></div>
@@ -187,13 +187,13 @@ export default function AdminPage() {
         {message && <p className="admin-message">{message}</p>}
         {tab === "Overview" && <>
           <div className="stats-grid"><div className="stat-card"><small>NEW REQUESTS</small><b>{pending.length}</b><span>Awaiting review</span></div><div className="stat-card"><small>UPCOMING SESSIONS</small><b>{upcoming.length}</b><span>Confirmed appointments</span></div><div className="stat-card"><small>PORTFOLIO PHOTOS</small><b>{portfolio.length}</b><span>Published and draft items</span></div></div>
-          <div className="admin-panel"><div className="panel-heading"><div><div className="section-kicker">LATEST ACTIVITY</div><h2>Recent booking requests</h2></div><button className="admin-inline" onClick={()=>setTab("Bookings")}>VIEW ALL ↗</button></div>
+          <div className="admin-panel"><div className="panel-heading"><div><div className="section-kicker">LATEST ACTIVITY</div><h2>Recent booking requests</h2></div><button className="admin-inline" onClick={()=>setTab("Bookings")}>VIEW ALL </button></div>
             {bookings.slice(0,6).map(b=><div className="booking-row" key={b.id}><div><b>{b.customer_name}</b><small>{b.service} · {b.email}</small></div><span>{b.appointment_date} · {String(b.appointment_time).slice(0,5)}</span><em className={b.status==="confirmed"?"confirmed":b.status==="pending"?"pending":"cancelled"}>{b.status.toUpperCase()}</em></div>)}
             {!bookings.length && <p className="admin-empty">No booking requests yet.</p>}
           </div>
         </>}
         {tab === "Bookings" && <div className="admin-panel"><div className="panel-heading"><h2>All booking requests</h2><button className="admin-inline" onClick={()=>void loadData()}>REFRESH ↻</button></div>
-          {bookings.map(b=><article className="booking-detail" key={b.id}><div className="booking-detail-head"><div><b>{b.customer_name}</b><small>{b.email}{b.phone ? " · "+b.phone : ""}</small></div><span className={"status-pill "+b.status}>{b.status.toUpperCase()}</span></div><p>{b.service} · {b.appointment_date} at {String(b.appointment_time).slice(0,5)}</p><p>{b.idea}</p>{b.reference_image_url && <a className="admin-inline" href={b.reference_image_url} target="_blank" rel="noreferrer">OPEN REFERENCE PHOTO ↗</a>}<div className="admin-actions"><button onClick={()=>void updateStatus(b.id,"confirmed")} disabled={busy}>Confirm</button><button onClick={()=>void updateStatus(b.id,"completed")} disabled={busy}>Complete</button><button onClick={()=>void updateStatus(b.id,"cancelled")} disabled={busy}>Cancel</button><button onClick={()=>void updateStatus(b.id,"pending")} disabled={busy}>Set pending</button></div></article>)}
+          {bookings.map(b=><article className="booking-detail" key={b.id}><div className="booking-detail-head"><div><b>{b.customer_name}</b><small>{b.email}{b.phone ? " · "+b.phone : ""}</small></div><span className={"status-pill "+b.status}>{b.status.toUpperCase()}</span></div><p>{b.service} · {b.appointment_date} at {String(b.appointment_time).slice(0,5)}</p><p>{b.idea}</p>{b.reference_image_url && <a className="admin-inline" href={b.reference_image_url} target="_blank" rel="noreferrer">OPEN REFERENCE PHOTO </a>}<div className="admin-actions"><button onClick={()=>void updateStatus(b.id,"confirmed")} disabled={busy}>Confirm</button><button onClick={()=>void updateStatus(b.id,"completed")} disabled={busy}>Complete</button><button onClick={()=>void updateStatus(b.id,"cancelled")} disabled={busy}>Cancel</button><button onClick={()=>void updateStatus(b.id,"pending")} disabled={busy}>Set pending</button></div></article>)}
           {!bookings.length && <p className="admin-empty">No bookings yet.</p>}
         </div>}
         {tab === "Clients" && <div className="admin-panel"><div className="panel-heading"><h2>Client directory</h2><span>{new Set(bookings.map((b) => b.email)).size} CLIENTS</span></div>
