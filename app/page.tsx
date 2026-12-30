@@ -110,7 +110,7 @@ export default function Home() {
         <nav className={menuOpen ? "nav nav-open" : "nav"}>
           <button type="button" className="language-toggle" onClick={() => setLanguage(language === "el" ? "en" : "el")} aria-label="Change language">{language === "el" ? "🇬🇷 ΕΛ" : "🇬🇧 EN"}</button>
           <a href="#work" onClick={() => setMenuOpen(false)}>{tr("ΕΡΓΑ","THE WORK")}</a><a href="#studio" onClick={() => setMenuOpen(false)}>{tr("ΤΟ STUDIO","THE STUDIO")}</a><a href="#booking" onClick={() => setMenuOpen(false)}>{tr("ΡΑΝΤΕΒΟΥ","BOOKING")}</a>
-          <a className="nav-cta" href="#booking" onClick={() => setMenuOpen(false)}>BOOK A SESSION <span>↗</span></a>
+          <a className="nav-cta" href="#booking" onClick={() => setMenuOpen(false)}>BOOK A SESSION <span></span></a>
         </nav>
       </header>
 
@@ -120,7 +120,7 @@ export default function Home() {
           <p className="eyebrow"><span /> INDEPENDENT TATTOO ARTISTRY</p>
           <h1>ART THAT<br/><i>STAYS</i> FOREVER.</h1>
           <p className="hero-copy">{tr("Μοναδικά custom tattoo. Σχεδιασμένα με προσοχή και δημιουργημένα για να σας συνοδεύουν για πάντα.","Distinctive custom tattoos. Thoughtfully designed, carefully crafted, made yours for life.")}</p>
-          <div className="hero-actions"><a className="button button-gold" href="#booking">BOOK YOUR SESSION <span>↗</span></a><a className="text-link" href="#work">EXPLORE THE WORK <span>↓</span></a></div>
+          <div className="hero-actions"><a className="button button-gold" href="#booking">BOOK YOUR SESSION <span></span></a><a className="text-link" href="#work">EXPLORE THE WORK <span></span></a></div>
         </div>
         <div className="hero-index"><span>01</span><span className="index-line" /><span>04</span></div>
         <div className="hero-note">{tr("ΠΡΟΣΩΠΙΚΗ ΤΕΧΝΗ. ΜΟΝΙΜΟ ΝΟΗΜΑ.","PERSONAL ART. PERMANENT MEANING.")}</div>
@@ -128,13 +128,13 @@ export default function Home() {
 
       <section className="intro section-wrap" id="studio">
         <div className="section-kicker">{tr("01 / Η ΦΙΛΟΣΟΦΙΑ","01 / THE PHILOSOPHY")}</div>
-        <div><h2>{tr("Περισσότερο από μελάνι.","More than ink.")}<br/><em>{tr("Ένα κομμάτι σου.","A piece of you.")}</em></h2><p className="intro-copy">{tr("Κάθε tattoo ξεκινά με μια συζήτηση. Παίρνουμε την ιδέα σας και τη μετατρέπουμε σε ένα έργο τέχνης φτιαγμένο για εσάς.","Every tattoo begins with a conversation. We take your idea, shape it with intention, and turn it into artwork made to live with you.")}</p><a className="under-link" href="#booking">{tr("ΞΕΚΙΝΗΣΤΕ ΤΗΝ ΙΣΤΟΡΙΑ ΣΑΣ","START YOUR STORY")} <span>↗</span></a></div>
+        <div><h2>{tr("Περισσότερο από μελάνι.","More than ink.")}<br/><em>{tr("Ένα κομμάτι σου.","A piece of you.")}</em></h2><p className="intro-copy">{tr("Κάθε tattoo ξεκινά με μια συζήτηση. Παίρνουμε την ιδέα σας και τη μετατρέπουμε σε ένα έργο τέχνης φτιαγμένο για εσάς.","Every tattoo begins with a conversation. We take your idea, shape it with intention, and turn it into artwork made to live with you.")}</p><a className="under-link" href="#booking">{tr("ΞΕΚΙΝΗΣΤΕ ΤΗΝ ΙΣΤΟΡΙΑ ΣΑΣ","START YOUR STORY")} <span></span></a></div>
         <div className="intro-seal"><span>ORI</span><small>ART · CRAFT · IDENTITY</small></div>
       </section>
 
       <section className="work-section" id="work">
         <div className="section-heading"><div><div className="section-kicker">{tr("02 / ΕΠΙΛΕΓΜΕΝΑ ΕΡΓΑ","02 / SELECTED WORK")}</div><h2>{tr("ΤΟ ","THE ")}<em>PORTFOLIO</em></h2></div><p>{tr("Μια συλλογή έργων, το καθένα με τη δική του ιστορία.","A selection of pieces, each with its own story.")}<br/>{tr("Η δική σας ιδέα μπορεί να είναι η επόμενη.","Your idea could be the next one.")}</p></div>
-        <div className="work-grid">{works.map((work, i) => <article className="work-card" key={work.title}><div className="work-image"><img src={work.image_url} alt={work.title}/><span className="work-number">0{i + 1}</span></div><div className="work-meta"><div><h3>{work.title}</h3><span>{work.style}</span></div><span className="work-arrow">↗</span></div></article>)}</div>
+        <div className="work-grid">{works.map((work, i) => <article className="work-card" key={work.title}><div className="work-image"><img src={work.image_url} alt={work.title}/><span className="work-number">0{i + 1}</span></div><div className="work-meta"><div><h3>{work.title}</h3><span>{work.style}</span></div><span className="work-arrow"></span></div></article>)}</div>
         <p className="portfolio-note">{tr("Αντικαταστήστε τις ενδεικτικές φωτογραφίες με τα πραγματικά έργα του καλλιτέχνη.","Replace the sample images with the artist's own tattoo photographs.")}</p>
       </section>
 
@@ -156,13 +156,13 @@ export default function Home() {
             <label className="field-label" htmlFor="reference">{tr("ΦΩΤΟΓΡΑΦΙΑ ΑΝΑΦΟΡΑΣ (ΠΡΟΑΙΡΕΤΙΚΗ · ΕΩΣ 5 MB)","REFERENCE PHOTO (OPTIONAL · MAX 5 MB)")}</label><input id="reference" type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setReference(e.target.files?.[0] ?? null)} />
             <input className="honeypot" tabIndex={-1} autoComplete="off" name="website" aria-hidden="true" />
             {error && <p className="form-error">{error}</p>}
-            <button className="button button-gold submit-button" type="submit" disabled={loading || !time}>{loading ? "SENDING…" : "SEND BOOKING REQUEST"} <span>↗</span></button>
+            <button className="button button-gold submit-button" type="submit" disabled={loading || !time}>{loading ? "SENDING…" : "SEND BOOKING REQUEST"} <span></span></button>
             <p className="form-disclaimer">{tr("Η ώρα που επιλέξατε δεν έχει επιβεβαιωθεί μέχρι την έγκριση από το studio.","Your preferred slot is not confirmed until the studio approves your request.")}</p>
           </>}
         </form>
       </section>
 
-      <footer className="footer"><a className="brand" href="#home"><span className="brand-mark">O</span><span>ORI<span className="gold">TATTOO</span><small>STUDIO · EST. 2026</small></span></a><p>{tr("ΤΕΧΝΗ ΠΟΥ ΜΕΝΕΙ ΓΙΑ ΠΑΝΤΑ.","ART THAT STAYS FOREVER.")}</p><div className="footer-links"><a href="#work">{tr("PORTFOLIO ↗","PORTFOLIO ↗")}</a><a href="#booking">{tr("ΡΑΝΤΕΒΟΥ ↗","BOOKING ↗")}</a><a href="/admin">{tr("ΔΙΑΧΕΙΡΙΣΗ ↗","ADMIN ↗")}</a></div><small>© 2026 ORI TATTOO STUDIO. ALL RIGHTS RESERVED.</small></footer>
+      <footer className="footer"><a className="brand" href="#home"><span className="brand-mark">O</span><span>ORI<span className="gold">TATTOO</span><small>STUDIO · EST. 2026</small></span></a><p>{tr("ΤΕΧΝΗ ΠΟΥ ΜΕΝΕΙ ΓΙΑ ΠΑΝΤΑ.","ART THAT STAYS FOREVER.")}</p><div className="footer-links"><a href="#work">{tr("PORTFOLIO ","PORTFOLIO ")}</a><a href="#booking">{tr("ΡΑΝΤΕΒΟΥ ","BOOKING ")}</a><a href="/admin">{tr("ΔΙΑΧΕΙΡΙΣΗ ","ADMIN ")}</a></div><small>© 2026 ORI TATTOO STUDIO. ALL RIGHTS RESERVED.</small></footer>
     </main>
   );
 }
