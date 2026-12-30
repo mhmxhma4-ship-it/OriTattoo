@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512">
-<defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#080807" stop-opacity=".12"/><stop offset="1" stop-color="#080807" stop-opacity=".78"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#f2d9a5"/><stop offset="1" stop-color="#a77d45"/></linearGradient></defs>
-<image x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid slice" xlink:href="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=2200&q=90"/>
+<defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#080807" stop-opacity=".08"/><stop offset="1" stop-color="#080807" stop-opacity=".82"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#f2d9a5"/><stop offset="1" stop-color="#a77d45"/></linearGradient></defs>
+<image x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid slice" xlink:href="https://images.pexels.com/photos/20267349/pexels-photo-20267349.jpeg?cs=srgb&dl=pexels-fthdgrl-20267349.jpg&fm=jpg"/>
 <rect width="512" height="512" fill="url(#shade)"/>
 <rect x="17" y="17" width="478" height="478" rx="72" fill="none" stroke="#d0ad76" stroke-opacity=".8" stroke-width="3"/>
 <text x="256" y="300" text-anchor="middle" fill="url(#gold)" font-family="Georgia,serif" font-size="118" letter-spacing="-5">ORI</text>
